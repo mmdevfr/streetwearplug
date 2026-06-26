@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreetWearPlug — @916sellss</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--white:#fff;--accent:#ff3c00;--gray:#141414;
+  --gray2:#1e1e1e;--gray3:#2a2a2a;--muted:#666;--green:#22c55e;--red:#ef4444;
+  --nav-h:60px;--tick-h:30px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;min-height:100vh}
+
+/* TICKER */
+.ticker{position:fixed;top:0;left:0;right:0;height:var(--tick-h);background:var(--accent);overflow:hidden;display:flex;align-items:center;z-index:1100}
+.ticker-inner{display:flex;gap:48px;animation:tick 30s linear infinite;white-space:nowrap}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;flex-shrink:0}
+.ticker-dot{opacity:.5;margin:0 4px}
+
+/* NAV */
+nav{position:fixed;top:var(--tick-h);left:0;right:0;height:var(--nav-h);background:rgba(10,10,10,.97);backdrop-filter:blur(16px);border-bottom:1px solid #1f1f1f;z-index:1000;display:flex;align-items:center;padding:0 20px;gap:16px}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--accent)}
+.nav-links-wrap{display:flex;align-items:center;flex:1;min-width:0}
+.nav-arrow{background:none;border:none;color:var(--muted);cursor:pointer;padding:2px 6px;font-size:18px;flex-shrink:0;transition:color .15s;line-height:1}
+.nav-arrow:hover{color:#fff}
+.nav-links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-btn{background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:5px 9px;border-radius:5px;white-space:nowrap;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.nav-btn:hover{color:#fff;background:var(--gray2)}
+.nav-btn.active{color:var(--accent);background:rgba(255,60,0,.08)}
+.ig-btn{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;text-decoration:none;padding:7px 13px;border-radius:20px;font-size:11.5px;font-weight:600;flex-shrink:0;transition:opacity .2s,transform .15s}
+.ig-btn:hover{opacity:.88;transform:scale(1.03)}
+.ig-btn svg{width:14px;height:14px}
+.hamburger{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:4px}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;top:calc(var(--tick-h) + var(--nav-h));left:0;right:0;background:rgba(10,10,10,.99);border-bottom:1px solid #1f1f1f;z-index:999;flex-direction:column;padding:10px;gap:3px;max-height:70vh;overflow-y:auto}
+.mobile-nav.open{display:flex}
+.mobile-nav .nav-btn{font-size:12px;padding:10px 14px;text-align:left}
+
+/* MAIN */
+main{padding-top:calc(var(--tick-h) + var(--nav-h))}
+
+/* HERO */
+.hero{padding:64px 24px 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(255,60,0,.13) 0%,transparent 65%);pointer-events:none}
+.hero-eye{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,12vw,120px);letter-spacing:5px;line-height:.92;margin-bottom:14px}
+.hero-title span{color:var(--accent)}
+.hero-sub{font-size:13px;color:var(--muted);letter-spacing:.8px;margin-bottom:36px}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;text-decoration:none;padding:13px 28px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:.3px;transition:opacity .2s,transform .15s}
+.hero-cta:hover{opacity:.87;transform:scale(1.02)}
+.hero-cta svg{width:17px;height:17px}
+
+/* SECTION */
+.section{display:none;padding:0 20px 80px;max-width:1280px;margin:0 auto}
+.section.active{display:block}
+.sec-hdr{display:flex;align-items:baseline;gap:12px;margin-bottom:32px;padding-bottom:14px;border-bottom:1px solid #1d1d1d}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:2.5px}
+.sec-price{font-size:13px;color:var(--accent);font-weight:600}
+.sec-count{font-size:12px;color:var(--muted);margin-left:auto}
+
+/* HOW TO ORDER */
+.hto-wrap{max-width:680px;margin:0 auto}
+.info-banner{background:var(--gray2);border:1px solid #2a2a2a;border-radius:12px;padding:24px 28px;margin-bottom:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info-banner h3{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600}
+.info-banner ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.info-banner li{font-size:13px;color:#ccc;line-height:1.5}
+.step{display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1px solid #1a1a1a}
+.step:last-child{border-bottom:none}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--accent);line-height:1;flex-shrink:0;width:44px}
+.step h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.step p{font-size:13px;color:var(--muted);line-height:1.7}
+.step a{color:var(--accent);text-decoration:none}
+.step a:hover{text-decoration:underline}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+
+/* PRODUCT CARD */
+.pcard{background:var(--gray);border:1px solid #1f1f1f;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+.pimg{aspect-ratio:1;background:var(--gray2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pcard:hover .pimg img{transform:scale(1.05)}
+.pimg-ph{display:flex;flex-direction:column;align-items:center;gap:8px;color:#333}
+.pimg-ph svg{width:36px;height:36px}
+.pimg-ph span{font-size:10px;color:var(--muted)}
+.badge{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:.8px;padding:3px 7px;border-radius:4px;text-transform:uppercase}
+.badge-in{background:rgba(34,197,94,.15);border:1px solid var(--green);color:var(--green)}
+.badge-out{background:rgba(239,68,68,.15);border:1px solid var(--red);color:var(--red)}
+.pinfo{padding:12px 14px 14px}
+.pname{font-size:13px;font-weight:600;margin-bottom:8px;line-height:1.4}
+.ptags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.ptag{font-size:10px;color:var(--muted);background:var(--gray3);padding:3px 8px;border-radius:20px;border:1px solid #2f2f2f}
+.ptag.avail{color:var(--green);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.06)}
+.ptag.sold{color:var(--red);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.06)}
+.pprice{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:1px}
+
+/* SIZE TABLE inside card */
+.size-table{width:100%;border-collapse:collapse;margin-top:6px}
+.size-table th{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:3px 4px;text-align:center}
+.size-table td{font-size:11px;text-align:center;padding:3px 4px;border-top:1px solid #1f1f1f}
+.size-table td.qty-0{color:var(--red)}
+.size-table td.qty-ok{color:var(--green)}
+
+/* COLOR SWATCH */
+.cswatch{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #333;vertical-align:middle;margin-right:4px}
+
+/* LOADING / EMPTY */
+.loader{display:flex;flex-direction:column;align-items:center;padding:64px 0;gap:14px}
+.spinner{width:32px;height:32px;border:2px solid #222;border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader p{font-size:12px;color:var(--muted)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .info-banner{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+  .hero-title{font-size:64px}
+  nav{padding:0 14px}
+  .section{padding:0 14px 60px}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item">StreetWearPlug<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">DM on IG to Order<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">@916sellss<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Roseville, CA 📍 Meetups & Shipping<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Bape · Essentials · Sp5der · Hellstar · ALO · Eric Emanuel<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Free Shipping on 20+ pieces<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">StreetWearPlug<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">DM on IG to Order<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">@916sellss<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Roseville, CA 📍 Meetups & Shipping<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Bape · Essentials · Sp5der · Hellstar · ALO · Eric Emanuel<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Free Shipping on 20+ pieces<span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="show('how-to-order');return false">Street<span>Wear</span>Plug</a>
+  <div class="nav-links-wrap">
+    <button class="nav-arrow" onclick="scrollNav(-150)">&#8249;</button>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-btn active" onclick="show('how-to-order')">How to Order</button>
+      <button class="nav-btn" onclick="show('ess-hoodies')">Essentials Hoodies</button>
+      <button class="nav-btn" onclick="show('ess-tees')">Essentials Tees</button>
+      <button class="nav-btn" onclick="show('denim-shorts')">Denim Tear Shorts</button>
+      <button class="nav-btn" onclick="show('denim-hoodies')">Denim Tear Hoodies</button>
+      <button class="nav-btn" onclick="show('bape')">Bape Tees</button>
+      <button class="nav-btn" onclick="show('alo')">ALO</button>
+      <button class="nav-btn" onclick="show('eric')">Eric Emanuel</button>
+      <button class="nav-btn" onclick="show('milos')">Baby Milos</button>
+      <button class="nav-btn" onclick="show('sp5der')">Sp5der</button>
+      <button class="nav-btn" onclick="show('hellstar')">Hellstar</button>
+    </div>
+    <button class="nav-arrow" onclick="scrollNav(150)">&#8250;</button>
+  </div>
+  <a class="ig-btn" href="https://www.instagram.com/916sellss/" target="_blank">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+    @916sellss
+  </a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="nav-btn" onclick="show('how-to-order');closeMenu()">How to Order</button>
+  <button class="nav-btn" onclick="show('ess-hoodies');closeMenu()">Essentials Hoodies & Sweats</button>
+  <button class="nav-btn" onclick="show('ess-tees');closeMenu()">Essentials Tees & Shorts</button>
+  <button class="nav-btn" onclick="show('denim-shorts');closeMenu()">Denim Tear Shorts</button>
+  <button class="nav-btn" onclick="show('denim-hoodies');closeMenu()">Denim Tear Hoodies</button>
+  <button class="nav-btn" onclick="show('bape');closeMenu()">Bape Tees</button>
+  <button class="nav-btn" onclick="show('alo');closeMenu()">ALO</button>
+  <button class="nav-btn" onclick="show('eric');closeMenu()">Eric Emanuel Shorts</button>
+  <button class="nav-btn" onclick="show('milos');closeMenu()">Baby Milos</button>
+  <button class="nav-btn" onclick="show('sp5der');closeMenu()">Sp5der</button>
+  <button class="nav-btn" onclick="show('hellstar');closeMenu()">Hellstar</button>
+</div>
+
+<main>
+  <!-- HERO -->
+  <div id="hero" class="hero">
+    <p class="hero-eye">Roseville, CA · Meetups & Shipping Available</p>
+    <h1 class="hero-title">Street<span>Wear</span><br>Plug</h1>
+    <p class="hero-sub">Bape · Essentials · Sp5der · Hellstar · ALO · Eric Emanuel · Baby Milos</p>
+    <a class="hero-cta" href="https://www.instagram.com/916sellss/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+      Shop Now on Instagram
+    </a>
+  </div>
+
+  <!-- HOW TO ORDER -->
+  <div class="section active" id="section-how-to-order">
+    <div class="sec-hdr"><h2 class="sec-title">How to Order</h2></div>
+    <div class="hto-wrap">
+      <div class="info-banner">
+        <div>
+          <h3>Shipping Info ✈️</h3>
+          <ul>
+            <li>📍 Located in Roseville, CA</li>
+            <li>🤝 Meetups & Shipping available</li>
+            <li>📦 2–5 Days via UPS/USPS</li>
+            <li>💰 $30–$100 depending on distance</li>
+            <li>🎉 Free shipping on bulk (20+ pieces)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Order Info 🛍️</h3>
+          <ul>
+            <li>✅ No minimum order</li>
+            <li>✅ Singles & bulk accepted</li>
+            <li>💚 Green = In Stock</li>
+            <li>🔴 Red = Out of Stock</li>
+            <li>😉 Order 3+ pieces for a discount</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step"><div class="step-n">1</div><div><h3>Browse the catalog</h3><p>Use the navigation bar to explore all sections — Essentials, Bape, Sp5der, Hellstar, ALO, Eric Emanuel, Baby Milos, and more. Green means in stock, red means sold out.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div><h3>DM on Instagram</h3><p>Found what you want? Message <a href="https://www.instagram.com/916sellss/" target="_blank">@916sellss</a> on IG with your item, size, color, and quantity.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div><h3>Send your info</h3><p>Include your sizes/colors, total number of pieces, shipping address and name. Order 3+ pieces to get a discount automatically.</p></div></div>
+      <div class="step"><div class="step-n">4</div><div><h3>Pay & receive</h3><p>Payment via CashApp, Venmo, or Zelle. Once paid, your order ships in 2–5 days via UPS/USPS with tracking provided.</p></div></div>
+    </div>
+  </div>
+
+  <!-- ESSENTIALS HOODIES -->
+  <div class="section" id="section-ess-hoodies">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Essentials Hoodies & Sweats</h2>
+      <span class="sec-price">SS22 $50 · FW24 $55 · SS24/SS25 $55</span>
+    </div>
+    <div class="pgrid" id="grid-ess-hoodies"></div>
+  </div>
+
+  <!-- ESSENTIALS TEES -->
+  <div class="section" id="section-ess-tees">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Essentials Tees & Shorts</h2>
+      <span class="sec-price">Tees $40 · Shorts $45</span>
+    </div>
+    <div class="pgrid" id="grid-ess-tees"></div>
+  </div>
+
+  <!-- DENIM TEAR SHORTS -->
+  <div class="section" id="section-denim-shorts">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Denim Tear Shorts</h2>
+      <span class="sec-price">$55 each</span>
+    </div>
+    <div class="pgrid" id="grid-denim-shorts"></div>
+  </div>
+
+  <!-- DENIM TEAR HOODIES -->
+  <div class="section" id="section-denim-hoodies">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Denim Tear Hoodies</h2>
+      <span class="sec-price">$60 each</span>
+    </div>
+    <div class="pgrid" id="grid-denim-hoodies"></div>
+  </div>
+
+  <!-- BAPE TEES -->
+  <div class="section" id="section-bape">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Bape Tees</h2>
+      <span class="sec-price">$45 each</span>
+    </div>
+    <div class="pgrid" id="grid-bape"></div>
+  </div>
+
+  <!-- ALO -->
+  <div class="section" id="section-alo">
+    <div class="sec-hdr">
+      <h2 class="sec-title">ALO</h2>
+      <span class="sec-price">Socks $35 · Bottles $50 · Tanks $45 · Skirts $49–$50</span>
+    </div>
+    <div class="pgrid" id="grid-alo"></div>
+  </div>
+
+  <!-- ERIC EMANUEL -->
+  <div class="section" id="section-eric">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Eric Emanuel Shorts</h2>
+      <span class="sec-price">$45 each</span>
+    </div>
+    <div class="pgrid" id="grid-eric"></div>
+  </div>
+
+  <!-- BABY MILOS -->
+  <div class="section" id="section-milos">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Baby Milos</h2>
+      <span class="sec-price">$60 each</span>
+    </div>
+    <div class="pgrid" id="grid-milos"></div>
+  </div>
+
+  <!-- SP5DER -->
+  <div class="section" id="section-sp5der">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Sp5der Tees</h2>
+      <span class="sec-price">$40 each</span>
+    </div>
+    <div class="pgrid" id="grid-sp5der"></div>
+  </div>
+
+  <!-- HELLSTAR -->
+  <div class="section" id="section-hellstar">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Hellstar Tees</h2>
+      <span class="sec-price">$40 each (no NFC)</span>
+    </div>
+    <div class="pgrid" id="grid-hellstar"></div>
+  </div>
+
+</main>
+
+<script>
+const IG = 'https://www.instagram.com/916sellss/';
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const s = document.getElementById('section-' + id);
+  if (s) s.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
+  });
+  document.getElementById('hero').style.display = (id === 'how-to-order') ? '' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollNav(px) {
+  document.getElementById('navLinks').scrollBy({left: px, behavior: 'smooth'});
+}
+function toggleMenu() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ── COLOR SWATCHES ──
+const COLOR_MAP = {
+  'black':'#1a1a1a','white':'#f5f5f5','grey':'#9e9e9e','gray':'#9e9e9e',
+  'navy blue':'#1a237e','navy':'#1a237e','royal blue':'#1565c0','light blue':'#4fc3f7',
+  'blue':'#1976d2','red':'#e53935','pink':'#e91e8c','purple':'#7b1fa2',
+  'green':'#2e7d32','coral':'#ff6b4a','brown':'#5d4037','orange':'#e65100',
+  'plum':'#6a1b9a','sycamore':'#558b2f','oatmeal':'#c8b99a','eggshell':'#f0ead2',
+  'sand':'#c2a57a','mint':'#80cbc4','heather':'#b0bec5','taupe':'#8d7b68',
+  'timber':'#795548','iron':'#607d8b','crimson':'#b71c1c','fog':'#90a4ae',
+  'homestead':'#6d8b74','marine':'#00838f','stretch limo':'#1a1a1a',
+  'dark oatmeal':'#b5a48a','light oatmeal':'#d4c9b0','jet black':'#0d0d0d',
+  'oreo':'#2a2a2a','black monochrome':'#111','white monochrome':'#efefef',
+};
+function swatchColor(name) {
+  const lower = name.toLowerCase();
+  for (const [k,v] of Object.entries(COLOR_MAP)) { if (lower.includes(k)) return v; }
+  return '#444';
+}
+
+// ── CARD BUILDER ──
+function card(name, price, sizes, imgUrl, extra) {
+  const totalQty = sizes.reduce((a,b) => a + b.qty, 0);
+  const inStock = totalQty > 0;
+  const sizeRows = sizes.map(s => {
+    const cls = s.qty === 0 ? 'qty-0' : 'qty-ok';
+    return `<tr><td>${s.size}</td><td class="${cls}">${s.qty === 0 ? 'Out' : s.qty}</td></tr>`;
+  }).join('');
+  const sizeTable = sizes.length ? `
+    <table class="size-table">
+      <thead><tr><th>Size</th><th>Qty</th></tr></thead>
+      <tbody>${sizeRows}</tbody>
+    </table>` : '';
+  const imgHtml = imgUrl
+    ? `<img src="${imgUrl}" alt="${name}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=pimg-ph><svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'#333\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\'/><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'/><polyline points=\\'21 15 16 10 5 21\\'/></svg><span>DM for photo</span></div>'">`
+    : `<div class="pimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>DM for photo</span></div>`;
+  const badge = inStock
+    ? `<span class="badge badge-in">In Stock</span>`
+    : `<span class="badge badge-out">Sold Out</span>`;
+  const extraTags = (extra||[]).map(e=>`<span class="ptag">${e}</span>`).join('');
+  return `
+    <div class="pcard" onclick="window.open('${IG}','_blank')">
+      <div class="pimg">${imgHtml}${badge}</div>
+      <div class="pinfo">
+        <div class="pname">${name}</div>
+        ${extraTags ? `<div class="ptags">${extraTags}</div>` : ''}
+        ${price ? `<div class="pprice">${price}</div>` : ''}
+        ${sizeTable}
+      </div>
+    </div>`;
+}
+
+// ── RENDER ──
+function renderGrid(id, html) {
+  const g = document.getElementById('grid-' + id);
+  if (g) g.innerHTML = html || '<div class="loader"><p style="color:var(--muted);font-size:13px">No items currently listed. DM <a href="' + IG + '" target="_blank" style="color:var(--accent)">@916sellss</a> on IG.</p></div>';
+}
+
+// ── DATA ──
+
+// BAPE TEES
+(function(){
+  const items = [
+    {name:'Bape-001',sizes:[{size:'S',qty:9},{size:'M',qty:8},{size:'L',qty:13},{size:'XL',qty:9}]},
+    {name:'Bape-002',sizes:[{size:'S',qty:19},{size:'M',qty:22},{size:'L',qty:0},{size:'XL',qty:0}]},
+    {name:'Bape-003',sizes:[{size:'S',qty:11},{size:'M',qty:12},{size:'L',qty:14},{size:'XL',qty:10}]},
+    {name:'Bape-004',sizes:[{size:'S',qty:8},{size:'M',qty:9},{size:'L',qty:14},{size:'XL',qty:9}]},
+    {name:'Bape-005',sizes:[{size:'S',qty:0},{size:'M',qty:0},{size:'L',qty:0},{size:'XL',qty:0}]},
+    {name:'Bape-006',sizes:[{size:'S',qty:9},{size:'M',qty:12},{size:'L',qty:15},{size:'XL',qty:10}]},
+    {name:'Bape-007',sizes:[{size:'S',qty:8},{size:'M',qty:12},{size:'L',qty:14},{size:'XL',qty:9}]},
+    {name:'Bape-008',sizes:[{size:'S',qty:0},{size:'M',qty:0},{size:'L',qty:0},{size:'XL',qty:2}]},
+  ];
+  renderGrid('bape', items.map(i => card(i.name,'$45',i.sizes,null)).join(''));
+})();
+
+// HELLSTAR
+(function(){
+  const items = [
+    {name:'Hellstar-001',sizes:[{size:'S',qty:0},{size:'M',qty:0},{size:'L',qty:3},{size:'XL',qty:5}]},
+    {name:'Hellstar-002',sizes:[{size:'S',qty:2},{size:'M',qty:3},{size:'L',qty:4},{size:'XL',qty:5}]},
+    {name:'Hellstar-003',sizes:[{size:'S',qty:3},{size:'M',qty:3},{size:'L',qty:4},{size:'XL',qty:4}]},
+    {name:'Hellstar-004',sizes:[{size:'S',qty:1},{size:'M',qty:2},{size:'L',qty:3},{size:'XL',qty:5}]},
+    {name:'Hellstar-005',sizes:[{size:'S',qty:0},{size:'M',qty:0},{size:'L',qty:3},{size:'XL',qty:5}]},
+    {name:'Hellstar-006',sizes:[{size:'S',qty:0},{size:'M',qty:0},{size:'L',qty:4},{size:'XL',qty:5}]},
+    {name:'Hellstar-007',sizes:[{size:'S',qty:2},{size:'M',qty:3},{size:'L',qty:5},{size:'XL',qty:4}]},
+    {name:'Hellstar-008',sizes:[{size:'S',qty:0},{size:'M',qty:0},{size:'L',qty:4},{size:'XL',qty:4}]},
+    {name:'Hellstar-009',sizes:[{size:'S',qty:2},{size:'M',qty:2},{size:'L',qty:3},{size:'XL',qty:5}]},
+    {name:'Hellstar-010',sizes:[{size:'S',qty:0},{size:'M',qty:1},{size:'L',qty:3},{size:'XL',qty:5}]},
+  ];
+  renderGrid('hellstar', items.map(i => card(i.name,'$40',i.sizes,null,['No NFC'])).join(''));
+})();
+
+// SP5DER
+(function(){
+  const items = [
+    {name:'Sp5der Tee #1',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:67},{size:'M',qty:19},{size:'L',qty:0},{size:'XL',qty:0}]},
+    {name:'Sp5der Tee #2',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:51},{size:'M',qty:6},{size:'L',qty:0},{size:'XL',qty:0}]},
+  ];
+  renderGrid('sp5der', items.map(i => card(i.name,'$40',i.sizes,null)).join(''));
+})();
+
+// BABY MILOS
+(function(){
+  const items = [
+    {name:'Blue Shark',qty:5},{name:'Apple',qty:4},{name:'Brown',qty:0},
+    {name:'Pink Shark',qty:0},{name:'Donut',qty:0},{name:'Mushroom',qty:0},
+    {name:'Star',qty:0},{name:'Green',qty:1},
+  ];
+  renderGrid('milos', items.map(i => {
+    const inStock = i.qty > 0;
+    const badge = inStock ? '<span class="badge badge-in">In Stock</span>' : '<span class="badge badge-out">Sold Out</span>';
+    const c = swatchColor(i.name);
+    return `
+      <div class="pcard" onclick="window.open('${IG}','_blank')">
+        <div class="pimg">
+          <div class="pimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Baby Milo Doll</span></div>
+          ${badge}
+        </div>
+        <div class="pinfo">
+          <div class="pname"><span class="cswatch" style="background:${c}"></span>${i.name}</div>
+          <div class="ptags"><span class="ptag ${inStock?'avail':'sold'}">${inStock ? i.qty + ' available' : 'Sold out'}</span></div>
+          <div class="pprice">$60</div>
+        </div>
+      </div>`;
+  }).join(''));
+})();
+
+// ERIC EMANUEL
+(function(){
+  const items = [
+    {name:'EE-001',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:17},{size:'M',qty:0},{size:'L',qty:24},{size:'XL',qty:20}]},
+    {name:'EE-002',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:16},{size:'M',qty:8},{size:'L',qty:6},{size:'XL',qty:14}]},
+    {name:'EE-003',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:24},{size:'M',qty:27},{size:'L',qty:18},{size:'XL',qty:17}]},
+    {name:'EE-004',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:35},{size:'M',qty:33},{size:'L',qty:41},{size:'XL',qty:21}]},
+    {name:'EE-005',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:9},{size:'M',qty:7},{size:'L',qty:9},{size:'XL',qty:7}]},
+    {name:'EE-006',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:8},{size:'M',qty:0},{size:'L',qty:9},{size:'XL',qty:6}]},
+    {name:'EE-007',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:10},{size:'M',qty:7},{size:'L',qty:10},{size:'XL',qty:6}]},
+    {name:'EE-008',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:9},{size:'M',qty:5},{size:'L',qty:9},{size:'XL',qty:7}]},
+    {name:'EE-009',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:9},{size:'M',qty:3},{size:'L',qty:8},{size:'XL',qty:6}]},
+    {name:'EE-010',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:9},{size:'M',qty:7},{size:'L',qty:9},{size:'XL',qty:7}]},
+    {name:'EE-011',sizes:[{size:'XXS',qty:0},{size:'XS',qty:0},{size:'S',qty:10},{size:'M',qty:9},{size:'L',qty:10},{size:'XL',qty:7}]},
+  ];
+  renderGrid('eric', items.map(i => card(i.name,'$45',i.sizes,null)).join(''));
+})();
+
+// ALO
+(function(){
+  function aloCard(name, color, price, sizes) {
+    const c = swatchColor(color);
+    const allSizes = sizes.map(s => ({size:s[0],qty:s[1]}));
+    return card(name + ' — ' + color, price, allSizes, null, [color]);
+  }
+  const html = [
+    aloCard('ALO Socks','Black','$35',[['XS',0],['S',35],['M',31],['L',30]]),
+    aloCard('ALO Socks','White','$35',[['XS',0],['S',35],['M',33],['L',30]]),
+    aloCard('ALO Water Bottle','Black','$50',[['One Size',29]]),
+    aloCard('ALO Water Bottle','White','$50',[['One Size',31]]),
+    aloCard('ALO Tank Top','Black','$45',[['XS',13],['S',22],['M',18],['L',21]]),
+    aloCard('ALO Tank Top','White','$45',[['XS',7],['S',27],['M',26],['L',24]]),
+    aloCard('ALO Skirt #1','Black','$49',[['XS',0],['S',0],['M',0],['L',5]]),
+    aloCard('ALO Skirt #1','White','$49',[['XS',5],['S',0],['M',4],['L',14]]),
+  ].join('');
+  renderGrid('alo', html);
+})();
+
+// DENIM TEAR SHORTS
+(function(){
+  const colors = [
+    {name:'Oreo',sizes:[['XXS',0],['XS',0],['S',11],['M',53],['L',76],['XL',44]]},
+    {name:'Grey',sizes:[['XXS',0],['XS',0],['S',78],['M',90],['L',99],['XL',120]]},
+    {name:'Pink',sizes:[['XXS',0],['XS',0],['S',14],['M',86],['L',102],['XL',79]]},
+    {name:'Navy Blue',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',24]]},
+    {name:'Royal Blue',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',0]]},
+    {name:'Light Blue',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',4],['XL',2]]},
+    {name:'Orange',sizes:[['XXS',0],['XS',0],['S',24],['M',16],['L',19],['XL',21]]},
+    {name:'Black Monochrome',sizes:[['XXS',0],['XS',0],['S',78],['M',108],['L',137],['XL',109]]},
+    {name:'Brown',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',4],['XL',0]]},
+    {name:'White Monochrome',sizes:[['XXS',0],['XS',0],['S',2],['M',4],['L',33],['XL',4]]},
+  ];
+  renderGrid('denim-shorts', colors.map(c => {
+    const col = swatchColor(c.name);
+    return card('Denim Tear Shorts — ' + c.name, '$55', c.sizes.map(s=>({size:s[0],qty:s[1]})), null, [c.name]);
+  }).join(''));
+})();
+
+// DENIM TEAR HOODIES
+(function(){
+  const colors = [
+    {name:'Black',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Grey',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Green',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Purple',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Red',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Brown',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Navy Blue',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Orange',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Royal Blue',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Pink',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',0],['XXL',0]]},
+  ];
+  renderGrid('denim-hoodies', colors.map(c =>
+    card('Denim Tear Hoodie — ' + c.name, '$60', c.sizes.map(s=>({size:s[0],qty:s[1]})), null, [c.name])
+  ).join(''));
+})();
+
+// ESSENTIALS TEES & SHORTS
+(function(){
+  const tees = [
+    {name:'Stretch Limo',sizes:[['XXS',0],['XS',42],['S',22],['M',22],['L',35],['XL',37]]},
+    {name:'Dark Oatmeal',sizes:[['XXS',0],['XS',57],['S',59],['M',28],['L',81],['XL',54]]},
+    {name:'Light Oatmeal',sizes:[['XXS',0],['XS',33],['S',44],['M',59],['L',53],['XL',67]]},
+    {name:'Sycamore',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',0]]},
+    {name:'1977 Iron',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',0]]},
+    {name:'Coral',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',0]]},
+    {name:'Jet Black',sizes:[['XXS',0],['XS',52],['S',53],['M',75],['L',76],['XL',50]]},
+  ];
+  const shorts = [
+    {name:'Stretch Limo',sizes:[['XXS',0],['XS',59],['S',35],['M',43],['L',42],['XL',42]]},
+    {name:'Dark Oatmeal',sizes:[['XXS',0],['XS',41],['S',54],['M',36],['L',75],['XL',39]]},
+    {name:'Light Oatmeal',sizes:[['XXS',0],['XS',56],['S',32],['M',49],['L',48],['XL',49]]},
+    {name:'Sycamore',sizes:[['XXS',19],['XS',47],['S',60],['M',59],['L',62],['XL',47]]},
+    {name:'1977 Iron',sizes:[['XXS',0],['XS',21],['S',0],['M',2],['L',0],['XL',0]]},
+    {name:'Coral',sizes:[['XXS',20],['XS',40],['S',80],['M',78],['L',24],['XL',0]]},
+  ];
+  const html = [
+    '<div style="grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:8px 0 4px;border-bottom:1px solid #1d1d1d;margin-bottom:4px">TEES — $40</div>',
+    ...tees.map(i => card('Essential Tee — ' + i.name, '$40', i.sizes.map(s=>({size:s[0],qty:s[1]})), null)),
+    '<div style="grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:16px 0 4px;border-bottom:1px solid #1d1d1d;margin-bottom:4px;margin-top:16px">SHORTS — $45</div>',
+    ...shorts.map(i => card('Essential Shorts — ' + i.name, '$45', i.sizes.map(s=>({size:s[0],qty:s[1]})), null)),
+  ].join('');
+  renderGrid('ess-tees', html);
+})();
+
+// ESSENTIALS HOODIES & SWEATS
+(function(){
+  const hoodies = [
+    // SS22 $50
+    {name:'Stretch Limo (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Stretch Limo (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',0],['S',0],['M',0],['L',0],['XL',0],['XXL',50]]},
+    {name:'Dark Oatmeal (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Dark Oatmeal (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',0],['S',0],['M',0],['L',0],['XL',50],['XXL',50]]},
+    {name:'Light Oatmeal (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Light Oatmeal (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',0],['S',0],['M',0],['L',0],['XL',50],['XXL',50]]},
+    // FW24 $55
+    {name:'FW24 Black',price:'$55',sizes:[['XXS',0],['XS',50],['S',0],['M',0],['L',0],['XL',0],['XXL',0]]},
+    {name:'FW24 Black Cuffed',price:'$55',sizes:[['XXS',0],['XS',0],['S',20],['M',50],['L',0],['XL',0],['XXL',0]]},
+    {name:'FW24 Light Heather Grey',price:'$55',sizes:[['XXS',0],['XS',50],['S',50],['M',15],['L',15],['XL',50],['XXL',0]]},
+    {name:'FW24 Desert Sand',price:'$55',sizes:[['XXS',0],['XS',0],['S',0],['M',0],['L',0],['XL',0],['XXL',0]]},
+    {name:'FW24 Desert Sand Cuffed',price:'$55',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',50],['XL',50],['XXL',0]]},
+    {name:'FW24 Heather Grey',price:'$55',sizes:[['XXS',0],['XS',50],['S',0],['M',50],['L',50],['XL',50],['XXL',0]]},
+    // SS25 $55
+    {name:'SS25 Heather Stone',price:'$55',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'SS25 Homestead Heather',price:'$55',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'SS25 Timber',price:'$55',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    // Colored $50
+    {name:'Coral (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Coral (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Plum (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',0],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Plum (Uncuffed)',price:'$50',sizes:[['XXS',0],['XS',24],['S',21],['M',40],['L',16],['XL',21],['XXL',0]]},
+    {name:'Sycamore (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',0],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Sycamore (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'Desert Taupe (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',0],['M',50],['L',50],['XL',0],['XXL',50]]},
+    {name:'Jet Black (Cuffed)',price:'$50',sizes:[['XXS',0],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',0]]},
+    {name:'1977 Iron (Cuffed)',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'1977 Iron (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',10],['S',10],['M',50],['L',0],['XL',50],['XXL',50]]},
+    {name:'1977 Light Oatmeal (Uncuffed)',price:'$50',sizes:[['XXS',50],['XS',0],['S',0],['M',0],['L',0],['XL',0],['XXL',50]]},
+    {name:'1977 Dark Oatmeal',price:'$50',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    // SS24 $55
+    {name:'SS24 Marine',price:'$55',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',0],['XL',50],['XXL',0]]},
+    {name:'SS24 Crimson',price:'$55',sizes:[['XXS',0],['XS',0],['S',50],['M',50],['L',0],['XL',0],['XXL',0]]},
+    {name:'FW24 FOG State Black',price:'$55',sizes:[['XXS',0],['XS',0],['S',10],['M',0],['L',0],['XL',0],['XXL',0]]},
+    {name:'FW24 Homecoming Black',price:'$55',sizes:[['XXS',0],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',0]]},
+    {name:'SS25 Heather Grey',price:'$55',sizes:[['XXS',50],['XS',50],['S',50],['M',50],['L',50],['XL',50],['XXL',50]]},
+    {name:'FW23 Mint Leaf',price:'$50',sizes:[['XXS',0],['XS',50],['S',50],['M',50],['L',50],['XL',10],['XXL',0]]},
+    {name:'Eggshell',price:'$50',sizes:[['XXS',0],['XS',12],['S',0],['M',0],['L',0],['XL',1],['XXL',0]]},
+  ];
+  renderGrid('ess-hoodies', hoodies.map(h => card(h.name, h.price, h.sizes.map(s=>({size:s[0],qty:s[1]})), null)).join(''));
+})();
+
+</script>
+</body>
+</html>
